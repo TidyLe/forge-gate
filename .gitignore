@@ -1,0 +1,13 @@
+# SillyTavern 运行时产物
+node_modules/
+*.log
+
+# 打包与本地备份
+*.zip
+*.bak
+*.bak.*
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini

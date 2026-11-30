@@ -1,0 +1,233 @@
+/* Forge Gate · 样式（尽量少依赖，适配深色/浅色主题与手机窄屏） */
+
+.fg-report {
+    margin: 8px 0 2px;
+    border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, .18));
+    border-radius: 8px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    background: var(--SmartThemeBlurTintColor, rgba(0, 0, 0, .18));
+    overflow: hidden;
+}
+
+.fg-report-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.fg-score {
+    font-weight: 700;
+    font-size: 15px;
+    min-width: 30px;
+    text-align: center;
+    border-radius: 5px;
+    padding: 1px 6px;
+    background: rgba(255, 255, 255, .08);
+}
+
+.fg-good { color: #6ee7a8; }
+.fg-mild { color: #f0d264; }
+.fg-bad { color: #f59e6b; }
+.fg-awful { color: #ef7070; }
+
+.fg-tag,
+.fg-profile {
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, .07);
+    white-space: nowrap;
+}
+
+.fg-metrics {
+    flex: 1 1 100%;
+    font-size: 11px;
+    opacity: .72;
+    font-variant-numeric: tabular-nums;
+}
+
+.fg-caret {
+    margin-left: auto;
+    opacity: .6;
+    transition: transform .15s;
+}
+
+.fg-report.fg-open .fg-caret { transform: rotate(180deg); }
+
+.fg-report-body {
+    display: none;
+    padding: 0 10px 8px;
+    border-top: 1px solid rgba(255, 255, 255, .1);
+}
+
+.fg-report.fg-open .fg-report-body { display: block; }
+
+.fg-list {
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 0;
+}
+
+.fg-v {
+    display: block;
+    padding: 4px 0;
+    border-bottom: 1px dashed rgba(255, 255, 255, .08);
+}
+
+.fg-v:last-child { border-bottom: none; }
+
+.fg-badge {
+    display: inline-block;
+    min-width: 18px;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 3px;
+    padding: 0 4px;
+    margin-right: 5px;
+    background: rgba(255, 255, 255, .1);
+}
+
+.fg-e .fg-badge { background: rgba(239, 112, 112, .35); }
+.fg-w .fg-badge { background: rgba(245, 158, 107, .3); }
+.fg-i .fg-badge { background: rgba(150, 180, 255, .22); }
+.fg-ok .fg-badge { background: rgba(110, 231, 168, .28); }
+
+.fg-v-title { font-weight: 600; margin-right: 4px; }
+.fg-v-msg { opacity: .85; }
+
+.fg-v-advice {
+    display: block;
+    margin-left: 24px;
+    opacity: .7;
+    font-size: 11.5px;
+}
+
+.fg-foot {
+    margin-top: 6px;
+    font-size: 10.5px;
+    opacity: .45;
+}
+
+/* ── 设置面板 ─────────────────────────────────────────────────── */
+
+.forge-gate-settings {
+    padding: 8px 4px 12px;
+    font-size: 13px;
+}
+
+.forge-gate-settings .fg-title {
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 2px;
+}
+
+.forge-gate-settings .fg-ver {
+    font-weight: 400;
+    font-size: 11px;
+    opacity: .5;
+}
+
+.forge-gate-settings .fg-sub {
+    font-size: 11.5px;
+    opacity: .6;
+    margin-bottom: 8px;
+}
+
+.forge-gate-settings .fg-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: flex-end;
+    margin: 7px 0;
+}
+
+.forge-gate-settings .fg-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+.forge-gate-settings .fg-field {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 11.5px;
+    opacity: .85;
+}
+
+.forge-gate-settings .fg-grow { flex: 1 1 100%; }
+
+.forge-gate-settings select,
+.forge-gate-settings input[type="number"],
+.forge-gate-settings textarea {
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, .2));
+    border-radius: 5px;
+    color: inherit;
+    padding: 4px 6px;
+    font-size: 12.5px;
+    font-family: inherit;
+}
+
+.forge-gate-settings textarea {
+    resize: vertical;
+    min-height: 52px;
+}
+
+.forge-gate-settings .fg-hint {
+    font-size: 11.5px;
+    opacity: .8;
+    padding: 6px 8px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, .05);
+    margin: 6px 0;
+}
+
+.forge-gate-settings .fg-dim { opacity: .6; }
+
+.forge-gate-settings .fg-details {
+    margin: 8px 0;
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 6px;
+    padding: 4px 8px;
+}
+
+.forge-gate-settings .fg-details summary {
+    cursor: pointer;
+    font-size: 12px;
+    opacity: .8;
+}
+
+.forge-gate-settings .fg-ths {
+    display: grid;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.forge-gate-settings .fg-th {
+    display: grid;
+    grid-template-columns: 1fr 110px 58px;
+    gap: 8px;
+    align-items: center;
+    font-size: 11.5px;
+}
+
+.forge-gate-settings .fg-th input[type="range"] { width: 100%; }
+.forge-gate-settings .fg-actions { margin-top: 10px; }
+
+@media (max-width: 520px) {
+    .forge-gate-settings .fg-th {
+        grid-template-columns: 1fr 70px;
+    }
+    .forge-gate-settings .fg-th input[type="range"] {
+        grid-column: 1 / -1;
+    }
+    .fg-metrics { font-size: 10.5px; }
+}
