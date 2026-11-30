@@ -13,6 +13,7 @@
 import * as extMod from '../../../extensions.js';
 import * as scriptMod from '../../../../script.js';
 import { analyze } from './core/analyze.js';
+import { splitMessage } from './core/split.js';
 import { buildFeedback } from './core/inject.js';
 import { sniffProfile, PROFILES, BASE_THRESHOLDS } from './core/profiles.js';
 import { settingsHtml, bindSettings } from './ui/settings.js';
@@ -247,6 +248,40 @@ function renderFromStore(mesId) {
 
 /* ══ 核心流程 ═════════════════════════════════════════════════════ */
 
+/**
+ * 判断这一段是否该要求「章节标题」/「元数据块」。
+ * 不再按档位硬编码，而是看这个聊天里历史消息的实际形态：
+ * 前面几章大多带标题，才要求标题；大多带元数据块，才要求元数据块。
+ * 历史不足 2 条时按用户开关来。
+ */
+function detectExpectations(mesId) {
+    const st = getSettings();
+    const ctx = ctxSafe();
+    const chat = ctx.chat || [];
+    const hist = chat
+        .slice(0, mesId)
+        .filter(m => m && !m.is_user && !m.is_system)
+        .slice(-6);
+
+    if (hist.length < 2) {
+        return { title: Boolean(st.requireTitle), meta: Boolean(st.requireMeta) };
+    }
+
+    let withTitle = 0;
+    let withMeta = 0;
+    for (const m of hist) {
+        const s = splitMessage(m.mes || '');
+        if (s.title) withTitle++;
+        if (s.hasMeta) withMeta++;
+    }
+
+    const ratio = hist.length;
+    return {
+        title: Boolean(st.requireTitle) && withTitle / ratio >= 0.5,
+        meta: Boolean(st.requireMeta) && withMeta / ratio >= 0.5,
+    };
+}
+
 function runAnalysis(mesId) {
     const ctx = ctxSafe();
     const msg = (ctx.chat || [])[mesId];
@@ -256,13 +291,13 @@ function runAnalysis(mesId) {
 
     const st = getSettings();
     const profileId = resolveProfile(st.profile);
-    const isRpLike = profileId === 'rp' || profileId === 'slg';
+    const expect = detectExpectations(mesId);
 
     const result = analyze(raw, {
         profile: profileId,
         thresholds: st.thresholds,
-        requireMeta: st.requireMeta && isRpLike,
-        requireTitle: st.requireTitle && (profileId === 'novel' || profileId === 'rp'),
+        requireMeta: expect.meta,
+        requireTitle: expect.title,
         whitelist: buildWordWhitelist(),
         shortForm: profileId === 'slg',
     });
