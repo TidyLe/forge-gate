@@ -95,12 +95,22 @@ function currentChar() {
 }
 
 function charText() {
-    const ch = currentChar();
+    const ch = currentChar() || whitelistedChar();
     if (!ch) return '';
     return [
         ch.name, ch.description, ch.personality, ch.scenario,
         ch.system_prompt, ch.post_history_instructions, ch.mes_example,
     ].filter(Boolean).join('\n');
+}
+
+/** 没选中角色时，用名单里能匹配到的卡做嗅探兜底（仅用于面板显示与档位推断） */
+function whitelistedChar() {
+    const st = getSettings();
+    const ctx = ctxSafe();
+    const list = ctx.characters || [];
+    const names = (st.whitelist || []).filter(Boolean);
+    if (!names.length || !Array.isArray(list)) return null;
+    return list.find(c => c && c.name && names.some(n => c.name.includes(n))) || null;
 }
 
 function recentText(n = 3) {
@@ -343,6 +353,7 @@ function panelInfo() {
     const lastId = ids.length ? ids[ids.length - 1] : null;
     return {
         sniff: s,
+        hasChar: Boolean(currentChar()),
         force: Boolean(ctx.chatMetadata && ctx.chatMetadata.forgeGateForce),
         last: lastId !== null
             ? { score: allReports[lastId].score, profile: allReports[lastId].profileLabel || allReports[lastId].profile, cjk: allReports[lastId].stats.cjk, violations: (allReports[lastId].violations || []).length }

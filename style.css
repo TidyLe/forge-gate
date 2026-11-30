@@ -191,6 +191,7 @@
 }
 
 .forge-gate-settings .fg-dim { opacity: .6; }
+.forge-gate-settings .fg-warn { color: #f0b46b; }
 
 .forge-gate-settings .fg-details {
     margin: 8px 0;
@@ -220,7 +221,23 @@
 }
 
 .forge-gate-settings .fg-th input[type="range"] { width: 100%; }
-.forge-gate-settings .fg-actions { margin-top: 10px; }
+.forge-gate-settings .fg-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 10px;
+}
+
+/* 窄面板里按钮会被压成竖排，强制不换行 */
+.forge-gate-settings .fg-actions .menu_button {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 0;
+    white-space: nowrap;
+    padding: 4px 12px;
+    line-height: 1.4;
+}
 
 @media (max-width: 520px) {
     .forge-gate-settings .fg-th {

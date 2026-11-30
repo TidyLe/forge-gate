@@ -44,6 +44,11 @@ export function settingsHtml(st, info = {}) {
         </label>`).join('');
 
     const sniff = info.sniff || { profile: 'generic', confidence: 'none', reasons: [] };
+    const warn = !info.hasChar
+        ? '当前没有选中角色卡，嗅探拿不到文本。先在左侧打开一张卡，再回来这里。'
+        : (sniff.confidence === 'none'
+            ? '没识别出这张卡的形态，可在上面「体裁档位」里手动指定。'
+            : '');
 
     return `
     <div class="forge-gate-settings" id="fg-settings">
@@ -66,8 +71,9 @@ export function settingsHtml(st, info = {}) {
 
         <div class="fg-hint">
             当前嗅探：<b>${esc((PROFILES[sniff.profile] || PROFILES.generic).label)}</b>
-            （置信度 ${esc(sniff.confidence)}，得分 ${sniff.score ?? 0}）
+            （置信度 ${esc(sniff.confidence)}，得分 ${sniff.score ?? 0}）${info.hasChar ? '' : ' · 未选中角色'}
             ${sniff.reasons && sniff.reasons.length ? `<br><span class="fg-dim">依据：${esc(sniff.reasons.join('；'))}</span>` : ''}
+            ${warn ? `<br><span class="fg-warn">${esc(warn)}</span>` : ''}
         </div>
 
         <div class="fg-row">
