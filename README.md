@@ -224,7 +224,7 @@ forge-gate/
 │   ├── lexicons.js      # 全部词表与替换建议
 │   ├── split.js         # 分区器：正文 / 元数据
 │   ├── metrics.js       # 指标计算（纯函数）
-│   ├── detectors.js     # 24 条规则
+│   ├── detectors.js     # 29 条规则（A 组 12 / B 组 3 / C 组 10 / D 组 4）
 │   ├── profiles.js      # 档位 + 自适应嗅探
 │   ├── analyze.js       # 分析入口
 │   ├── score.js         # 打分
