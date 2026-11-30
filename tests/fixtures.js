@@ -79,4 +79,45 @@ export const AI_FLAVOR_SAMPLE = `第2章 心动的瞬间
 
 他忽然明白，原来这就是喜欢一个人的感觉。他的心中暗道，一切都值得了。微微的风轻轻吹过，仿佛在诉说着什么。`;
 
-export const FIXTURES = { RP_SAMPLE, SLG_SAMPLE, NOVEL_SAMPLE, AI_FLAVOR_SAMPLE };
+/** 状态面板写在末尾、标签是【阶段】【堕落值】这类自定义词 */
+export const STATE_PANEL_SAMPLE = `你把手从小腿上移开，站起来，往她那边又近了半步。膝盖正卡在她垂着那条腿的两侧，压进沙发里。
+
+“你这个姿势太干净了。”你说，“干净得像个证件照。”
+
+她抬眼看你，没答话。
+
+“挑逗不是把裙子撩到腿上就算完。得让人看出来你想被看。”
+
+“我没想被看。”
+
+“那就演。”
+
+她的腿被挤得往内合，膝盖顶到你的腿侧。
+
+【阶段】一 · 陌生
+【堕落值】56/100
+【状态】腿没并回去，问了一句“还有别的姿势吗”
+【时间·位置】21:14 · 客餐厅 · 沙发
+【在场】李鑫璐`;
+
+/** 被代码块包住的状态块 */
+export const FENCED_STATE_SAMPLE = `她没再说话。灯还烤着，汗从颈侧滑下来，滑到锁骨，绕过去，落到衣领里。她的呼吸变长，隔一阵深一次。
+
+“还要多久。”她开口，还是那句。
+
+\`\`\`
+【姓名】李鑫璐
+【年龄】18
+【阶段】一 · 陌生
+【堕落值】56/100
+【在场】李鑫璐
+\`\`\``;
+
+export const FIXTURES = {
+    RP_SAMPLE,
+    SLG_SAMPLE,
+    NOVEL_SAMPLE,
+    AI_FLAVOR_SAMPLE,
+    STATE_PANEL_SAMPLE,
+    FENCED_STATE_SAMPLE,
+};

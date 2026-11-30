@@ -42,6 +42,21 @@ section('分区器');
     ok('NOVEL：标题被剥离', s3.title.includes('第7章'));
     ok('NOVEL：正文不含标题行', !s3.body.startsWith('第7章'));
     ok('NOVEL：正文完整', s3.body.includes('三十里外'));
+
+    // 自定义标签的状态面板
+    const s4 = splitMessage(FIXTURES.STATE_PANEL_SAMPLE);
+    ok('状态面板：正文不含【阶段】', !s4.body.includes('【阶段】'));
+    ok('状态面板：正文不含【堕落值】', !s4.body.includes('【堕落值】'));
+    ok('状态面板：正文不含【在场】', !s4.body.includes('【在场】'));
+    ok('状态面板：正文保留对白', s4.body.includes('那就演'));
+    ok('状态面板：识别为元数据', s4.hasMeta === true);
+    console.log(`     正文 ${countCJK(s4.body)} 字 / 元数据 ${countCJK(s4.metaText)} 字`);
+
+    // 代码块包住的状态块
+    const s5 = splitMessage(FIXTURES.FENCED_STATE_SAMPLE);
+    ok('代码块状态：正文不含【姓名】', !s5.body.includes('【姓名】'));
+    ok('代码块状态：正文保留叙述', s5.body.includes('灯还烤着'));
+    ok('代码块状态：识别为元数据', s5.hasMeta === true);
 }
 
 /* ── 2. 自适应嗅探 ─────────────────────────────────────────────── */
@@ -55,6 +70,9 @@ section('自适应嗅探');
 
     const novel = sniffProfile({ charText: '你是一位修仙小说的说书人，每次输出一章，每章不少于 2000 字。世界观：境界、灵根。伏笔。' });
     ok('小说卡文本 → novel 档', novel.profile === 'novel', `得到 ${novel.profile} (${novel.score})`);
+
+    const panel = sniffProfile({ recentText: FIXTURES.STATE_PANEL_SAMPLE });
+    ok('自定义状态面板 → rp 档', panel.profile === 'rp', `得到 ${panel.profile} (${panel.score})`);
 }
 
 /* ── 3. 检测器 ─────────────────────────────────────────────────── */

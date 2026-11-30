@@ -41,6 +41,7 @@ const DEFAULTS = {
     wordWhitelist: [],
     injectFeedback: true,
     showReport: true,
+    reportAll: true,
     requireMeta: true,
     requireTitle: true,
     maxItems: 3,
@@ -326,13 +327,24 @@ function injectFeedback(result) {
 
 async function onMessageReceived(mesId) {
     try {
-        if (!isActive()) return;
+        const st = getSettings();
+        if (!st.enabled) return;
+
+        const active = isActive();
+        if (!active && !st.reportAll) return;
+
         const result = runAnalysis(mesId);
         if (!result) return;
         storeReport(mesId, result);
-        injectFeedback(result);
-        if (getSettings().showReport) {
-            // DOM 可能尚未渲染完，交给 CHARACTER_MESSAGE_RENDERED 兜底
+
+        // 回注只对「识别为写作卡」的聊天生效，避免污染普通角色扮演
+        if (active) {
+            injectFeedback(result);
+        } else if (setExtensionPrompt) {
+            setExtensionPrompt(PROMPT_KEY, '', extension_prompt_types.NONE, 0);
+        }
+
+        if (st.showReport) {
             setTimeout(() => renderReport(mesId, result), 60);
         }
     } catch (e) {

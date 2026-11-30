@@ -93,6 +93,9 @@ export function settingsHtml(st, info = {}) {
             <label class="fg-check"><input type="checkbox" id="fg-report" ${st.showReport ? 'checked' : ''}> 在消息下显示报告卡</label>
         </div>
         <div class="fg-row">
+            <label class="fg-check"><input type="checkbox" id="fg-reportall" ${st.reportAll ? 'checked' : ''}> 未识别的卡也显示报告卡（回注仍然只给写作卡）</label>
+        </div>
+        <div class="fg-row">
             <label class="fg-check"><input type="checkbox" id="fg-meta" ${st.requireMeta ? 'checked' : ''}> 要求元数据块（统计卡/状态栏）</label>
             <label class="fg-check"><input type="checkbox" id="fg-title" ${st.requireTitle ? 'checked' : ''}> 要求章节标题</label>
         </div>
@@ -151,6 +154,7 @@ export function bindSettings(root, api) {
         st.profile = $('#fg-profile').value;
         st.injectFeedback = $('#fg-inject').checked;
         st.showReport = $('#fg-report').checked;
+        st.reportAll = $('#fg-reportall').checked;
         st.requireMeta = $('#fg-meta').checked;
         st.requireTitle = $('#fg-title').checked;
         st.maxItems = Number($('#fg-maxitems').value) || 3;
@@ -160,8 +164,8 @@ export function bindSettings(root, api) {
         api.save();
     };
 
-    ['#fg-enabled', '#fg-mode', '#fg-profile', '#fg-inject', '#fg-report', '#fg-meta', '#fg-title',
-        '#fg-maxitems', '#fg-budget'].forEach(sel => {
+    ['#fg-enabled', '#fg-mode', '#fg-profile', '#fg-inject', '#fg-report', '#fg-reportall',
+        '#fg-meta', '#fg-title', '#fg-maxitems', '#fg-budget'].forEach(sel => {
         const el = $(sel);
         if (el) el.addEventListener('change', commit);
     });
