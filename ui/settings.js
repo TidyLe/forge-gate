@@ -118,7 +118,21 @@ export function settingsHtml(st, info = {}) {
             <button id="fg-reset" class="menu_button">复位阈值</button>
         </div>
 
-        ${info.last ? `<div class="fg-hint">最近一次：<b>${info.last.score}</b> 分（${esc(info.last.profile)}）· ${info.last.cjk} 字 · ${info.last.violations} 项违规</div>` : ''}
+        ${info.last ? `
+        <details class="fg-details fg-last">
+            <summary>最近一次：<b>${info.last.score}</b> 分（${esc(info.last.profile)}）· ${info.last.cjk} 字 · ${info.last.violations.length} 项违规 —— 点开看明细</summary>
+            <ul class="fg-list">
+                ${info.last.violations.length
+                    ? info.last.violations.map(v => `
+                        <li class="fg-v fg-${String(v.level).toLowerCase()}">
+                            <span class="fg-badge">${esc(v.level)}</span>
+                            <span class="fg-v-title">${esc(v.title)}</span>
+                            <span class="fg-v-msg">${esc(v.msg)}</span>
+                            <span class="fg-v-advice">→ ${esc(v.advice)}</span>
+                        </li>`).join('')
+                    : '<li class="fg-v fg-ok"><span class="fg-badge">✓</span><span class="fg-v-title">没有命中任何检测项</span></li>'}
+            </ul>
+        </details>` : ''}
     </div>`;
 }
 

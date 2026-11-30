@@ -356,7 +356,12 @@ function panelInfo() {
         hasChar: Boolean(currentChar()),
         force: Boolean(ctx.chatMetadata && ctx.chatMetadata.forgeGateForce),
         last: lastId !== null
-            ? { score: allReports[lastId].score, profile: allReports[lastId].profileLabel || allReports[lastId].profile, cjk: allReports[lastId].stats.cjk, violations: (allReports[lastId].violations || []).length }
+            ? {
+                score: allReports[lastId].score,
+                profile: allReports[lastId].profileLabel || allReports[lastId].profile,
+                cjk: allReports[lastId].stats.cjk,
+                violations: allReports[lastId].violations || [],
+            }
             : null,
         _st: st,
     };
@@ -452,6 +457,13 @@ export async function init() {
     eventSource.on(event_types.CHARACTER_MESSAGE_RENDERED, onCharacterMessageRendered);
     eventSource.on(event_types.GENERATION_STARTED, onGenerationStarted);
     eventSource.on(event_types.CHAT_CHANGED, onChatChanged);
+
+    // 切换角色卡后重新嗅探，避免面板一直显示「未选中角色」
+    if (event_types.CHARACTER_SELECTED) {
+        eventSource.on(event_types.CHARACTER_SELECTED, () => {
+            setTimeout(refreshPanel, 200);
+        });
+    }
 
     console.log('[ForgeGate] 已加载');
 }
