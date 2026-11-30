@@ -72,9 +72,15 @@ export function settingsHtml(st, info = {}) {
         <div class="fg-hint">
             当前嗅探：<b>${esc((PROFILES[sniff.profile] || PROFILES.generic).label)}</b>
             （置信度 ${esc(sniff.confidence)}，得分 ${sniff.score ?? 0}）${info.hasChar ? '' : ' · 未选中角色'}
+            <br>回注状态：${info.active ? '<b class="fg-ok-text">已激活</b>（检测 + 回注都会跑）' : '<b class="fg-warn">未激活</b>（只出报告卡，不回注）'}
             ${sniff.reasons && sniff.reasons.length ? `<br><span class="fg-dim">依据：${esc(sniff.reasons.join('；'))}</span>` : ''}
             ${warn ? `<br><span class="fg-warn">${esc(warn)}</span>` : ''}
         </div>
+
+        <details class="fg-details">
+            <summary>上次回注给模型的内容（${info.injected ? `${info.injected.length} 字` : '空'}）</summary>
+            <pre class="fg-preview">${info.injected ? esc(info.injected) : '（还没有回注过。生成一条 AI 回复后这里会有内容。）'}</pre>
+        </details>
 
         <div class="fg-row">
             <label class="fg-field fg-grow">角色名单（一行一个，按角色名包含匹配）

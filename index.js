@@ -53,6 +53,7 @@ const DEFAULTS = {
 
 let initialized = false;
 let lastResult = null;
+let lastInjected = '';
 
 /* ══ 设置 ═════════════════════════════════════════════════════════ */
 
@@ -311,10 +312,12 @@ function runAnalysis(mesId) {
 function injectFeedback(result) {
     const st = getSettings();
     if (!st.injectFeedback) {
+        lastInjected = '';
         setExtensionPrompt?.(PROMPT_KEY, '', extension_prompt_types.NONE, 0);
         return;
     }
     const text = buildFeedback(result, { maxItems: st.maxItems, budget: st.budget });
+    lastInjected = text;
     setExtensionPrompt?.(
         PROMPT_KEY,
         text,
@@ -402,6 +405,8 @@ function panelInfo() {
         sniff: s,
         hasChar: Boolean(currentChar()),
         force: Boolean(ctx.chatMetadata && ctx.chatMetadata.forgeGateForce),
+        injected: lastInjected,
+        active: isActive(),
         last: lastId !== null
             ? {
                 score: allReports[lastId].score,
